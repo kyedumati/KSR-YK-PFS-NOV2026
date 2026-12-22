@@ -56,3 +56,66 @@ select * from products order by price,name asc;
 select * from products order by name, price asc;
 
 select * from products where category_id =1 LIMIT 3;
+
+select * from products;
+
+select * from products limit 5 offset 0; -- i want first 5 records do not skip any record
+-- describe products; 
+select * from products limit 5; -- 1st page first 5 records in my first page
+
+select * from products limit 5 offset 5; -- 2n page return 5 records after skiping 5records
+select * from products limit 5 offset 10;
+
+select * from products limit 5 offset 15;
+
+-- 16 records /3 ==> 6pages
+select * from products limit 3 offset 0;
+select * from products limit 3 offset 3;
+select * from products limit 3 offset 6;
+
+select * from products limit 15 offset 5;
+
+select * from customers; -- I want to find out my customers are belonging from which cities
+select DISTINCT city from customers;
+
+select * from products;
+
+select distinct brand, rating from products; -- apple 4.3, apple 4.2, apple 4.2
+select distinct brand from products;
+
+
+-- offset pagenumber * limit = 0
+--      1*5 =5 
+-- 2*5 == 10
+-- 3*5 = 15
+
+drop table voters;
+
+create table voters(
+id int primary key auto_increment,
+name varchar(20) not null,
+age int CHECK(age>18));
+select * from voters;
+insert into voters(name, age) values('kasi', 20);
+insert into voters(name, age) values('yaseen', 16);
+
+select * from customers;
+select distinct city from customers;
+
+select count(*) from customers;
+select count(*) from products;
+
+select * from employees;
+select SUM(salary) from employees;
+
+select MIN(salary) from employees;
+
+select MAX(salary) from employees;
+
+select AVG(salary) from employees;
+select count(*) from employees where department='Engineering';
+
+
+
+
+
