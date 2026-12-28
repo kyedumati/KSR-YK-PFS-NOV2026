@@ -38,7 +38,7 @@ select department, count(*) from employees where department in('Engineering', 'S
  group by city having count(*)>1 
  
  -- write a query to find out department wise total salary
- select department, SUM(salary) from employees group by department;
+ -- select department, SUM(salary) from employees group by department;
  
-  select department, AVG(salary) from employees group by department;
+ -- select name, AVG(salary) from employees group by department;
  
